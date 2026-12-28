@@ -1,0 +1,240 @@
+Seeing so many problems on leetcode and so much pressure of effectiveness in list/hashmap etc data structures tells-  something heavy pressure is happening that is asking for mind. Like T pillars are not working so mind is asked to make arc.
+
+
+Programming/softwares try to/can control almost everything, can simulate worlds.
+Thus - almost all kinds of souls that are to be pertained ask for their bodies.
+
+The provider of basic body is the basic bits and their manipulation.
+The next layer is storing data in a higher level structures - linked list, graph, trees, lists, hashmap, set etc are used as fundamental data structures for most of the operations.
+Sometimes very special data structures are from fundamental level, but these above covers most.
+
+The information/data present across have basic needs like -
+    Chain of items
+    Mapped items
+    2d chain of items
+    
+Now - when we go inside and associate distinction valuewise - we have needs like
+    Ordering of items
+    Max
+    Min
+    Groups (k-means)
+    other analysis
+
+From reality - we try to 'model' a situation in memory(electrical mini world/lab world/controlled world).
+We store prateek.
+When prateek are stored - their interrelations, their death-life, communications, merger, fade-emerge all kinds of properties also ask for store/धारणा.  This is rahasya of origin of 'operation on data structure'
+
+Modeling tries to complete itself more and more.
+
+
+Too many of such dharana prayaas put much pressure on effective (in computer's operation sense, both space and memory wise) translation to lower data structures who consitute the bodies on unit level.
+
+
+Thus - we see two way stretch
+    Soul full form - body's limitedness
+    Soul dhaarana  - computer's limitedness and efficiency
+
+Often seen about body we use modernly is- 
+    1. fundamental computer data structures/bodies are asked for so many unnatural load (showing incompetency)
+    2. this leads to pressure back and therefore inefficient systems
+    3. capability categories (impossible,possible:[inefficient,efficient])
+    4. for possible dharana,especially inefficient ones-
+        -translate:the translation is too complexly flattened in lower dimensions, like super-pressed to fit in
+                    (disturbed the soul's elegance, like a society in closed multiplex)
+        -translate back:and usage need to reverse/inflate that compressed translation
+
+Data store (soul) is hold by relative/object/graph/other if any databases (bodies developed).
+Similarly - everything of world is served a stupid body (bit base is very stupid and fundamental ones too (because i think devta based analysis and stores had to be developed))
+
+
+Base (bit) starts with meaning - which is super dumb and makes us fall on face very quickly.
+Similar are the basic structures like list/dict etc.
+list - stores data directly.
+['ankit','ram','shyaam']
+now tell their name order, tell their current position, tell rank etc questions...
+
+Problem here was - first we didn't understood the soul's mahatmya.
+                    Suppose we don't have time for new body inventions, we need to understand adhishthaan/body we have like list/dict etc and their worth.
+                   Knowing both - then we need to decide on which abstraction we need to beplace/sthapana them.
+                   Have a better body please, bits are too eager to have meaning, so as list etc
+
+Simple is -
+    shiv ji jaisa worthy hona chahiye
+    agantuk ka poorna swagat aur unko dukh na ho is prakaar sevitah.
+    athithi ke anuroop, bade ko bada, chote akar wale ko yathochit sthan dena chahiye.
+    is prakaar sudhritah.
+    
+
+
+Dharana, swapna, prateek manipulation to do analysis/prediction/sync- on/with current world is the target.
+Body can be anything - effective pertainers of souls or computer like tools who store logically linear bodies in inefficient manner.
+
+
+
+
+Now - let's come to leetcode questions.
+
+Situation       - Often very contextful, soulful.
+Body expected   - computer efficient.
+Our work        - how to effectively translate? (here we ignored us trying to improve fundamental efficiency of computers, and we ignored if incoming soul is a worthy soul to try to accomodate (from our societies needs/requirement judgement perspective) (ie do we need to do this... in this way...) )
+
+
+
+Let's take ex:
+leetcode - problem-1288 - Remove covered intervals
+Given an array intervals where intervals[i] = [li, ri] represent the interval [li, ri), remove all intervals that are covered by another interval in the list.
+
+The interval [a, b) is covered by the interval [c, d) if and only if c <= a and b <= d.
+
+Return the number of remaining intervals.
+
+
+Input: intervals = [[1,4],[3,6],[2,8]]
+Output: 2
+Explanation: Interval [3,6] is covered by [2,8], therefore it is removed.
+
+
+
+
+Often - human tendency who studied modern math - tries to imagine number line and coverages.
+And removing sub intervals.
+This tendency often in direct implementation provides struggle in computer world.
+
+Often for efficiency -
+    We don't want to read information twice. (a costly action in computer world)
+
+I think - storing multiple tricks we use can help us a lot.
+
+Often seen technique is-
+    1. in linear bodies - bi direction communication can happen
+    2. iteration is unidirectional and bidirectional instantly becomes complex.
+    3. since communication requires two people - any one can meet another and this is helpful in unidirectional iteration by global understanding that
+        a- Everyone talk with their forward ones, your ancestors will talk with you, resulting in whole commmunication.
+        b- reverse direction of a
+
+
+A conclusion:
+    mutual throughall communication requires nlogn at least, known from sorting algo's lower time limit
+
+In interval - there are two parts of each interval.
+We can sort with first part - so left ones are left prasaarit more.
+Thus - if right part of purvadha encovers left and right of agradha, it is covered
+       if left of agradha is not covered - praagradha, mahagradha ... are not covered.
+       this will give us all parent intervals as we'll not count those who got covered (hashmap noting covered or not status against intervals)
+
+
+Since nlogn is inevitable because of mutual communication, the initial left to right unidirectional approach is optimized a little.
+
+After sorting (nlogn), we're only checking/discounting intersected intervals so no efficiency it seems.
+
+
+class Solution:
+    def removeCoveredIntervals(self, intervals):
+        if not intervals:return 0
+        intervals=list(map(tuple,intervals))
+        sortedLeftwise=sorted(intervals) #sorted y coord also
+        coveredIntervalMap=dict()
+        for interval in sortedLeftwise:
+            coveredIntervalMap[interval]=False
+            
+        # for each same x intervals, sort in reverse for y
+        prevx,prevy=sortedLeftwise[0]
+        intervalsNew=[sortedLeftwise[0]]
+        #print(intervals)
+        for x,y in sortedLeftwise[1:]:
+            if x == prevx:
+                intervalsNew[-1]=(x,y)
+            else:
+                intervalsNew.append((x,y))
+            prevx=x
+        return len(intervalsNew)
+        sortedLeftwise=intervalsNew
+        del intervalsNew
+        
+        
+        cIntervals = len(sortedLeftwise)
+        idx=0
+        for interval in sortedLeftwise:
+            if not coveredIntervalMap[interval]:
+                a,b=interval
+                for x in range(idx+1,cIntervals):
+                    prati = sortedLeftwise[x]
+                    if b>=prati[0]:
+                        if b>=prati[1]:
+                            # covered
+                            coveredIntervalMap[prati]=True
+                        #else:
+                        #    # partial present
+                        #    pass
+                    else:
+                        # agradha,pra,maha.. all uncovered
+                        break
+            idx+=1
+        #print(coveredIntervalMap)
+        uncoveredIntervalsCount=0
+        for interval,covered in coveredIntervalMap.items():
+            if not covered:uncoveredIntervalsCount+=1
+        return uncoveredIntervalsCount
+        
+
+This is what works partially (assumes unique intervals, but below one doesn't assumes so) - but doesn't help in efficiency
+
+
+
+I just noticed - there can be done efficiency in subgroup analysis after sorting leftwise
+
+class Solution:
+    def removeCoveredIntervals(self, intervals):
+        if not intervals:return 0
+        intervals=list(map(tuple,intervals))
+        sortedLeftwise=sorted(intervals) #sorted y coord also
+        coveredIntervalMap=dict()
+        for interval in sortedLeftwise:
+            coveredIntervalMap[interval]=False
+            
+        # for each same x intervals, sort in reverse for y
+        prevx,prevy=sortedLeftwise[0]
+        intervalsNew=[sortedLeftwise[0]]
+        #print(intervals)
+        for x,y in sortedLeftwise[1:]:
+            # x can only be >= than prevx
+            if x == prevx:
+                # y is bigger or eq than prevy so it definitely covers prev interval
+                intervalsNew[-1]=(x,y)
+                prevx,prevy=x,y
+            else:
+                # prevx < x
+                # if y <= prevy then x,y is covered - no need to append
+                if y>prevy:
+                    intervalsNew.append((x,y))
+                    prevx,prevy=x,y
+                # the else case has prevx,prevy dominant, so lets leave them unchanged
+        return len(intervalsNew)
+        
+        
+
+And this above gives good result.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
