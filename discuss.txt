@@ -215,6 +215,21 @@ class Solution:
 
 And this above gives good result.
 
+-----------------------------------
+
+
+
+Date: 2nd Jan 2027
+
+Often seen situation:
+    1. Are you me, or do you look like me? (searchee looks up to other people and then asks this question).
+
+Strange... Shows ofc the level of blindness things have...
+In binary search based insertion, we shorten the range and insert on suitable position by constantly on each
+shorten path looking at other people and asking this question. And also asking, do you stand left or right in terms of a skill grade?
+
+Like samagam, adwait nhi rhe, to prashna utpanna hona mukti ke liye jaise...
+
 
 
 
